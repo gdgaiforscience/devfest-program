@@ -55,7 +55,7 @@ body {
   color: var(--text-primary);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 48px;
+  padding-bottom: 108px;
 }
 
 /* Top Google 4-Color Accent Bar */
@@ -373,7 +373,7 @@ h1 {
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-.btn-livestream:hover {
+.btn-livestream:not([href="TBD"]):hover {
   background: var(--google-red);
   border-color: var(--google-red);
   color: var(--bg-surface);
@@ -386,22 +386,50 @@ h1 {
 }
 
 .btn-livestream[href="TBD"] {
-  cursor: not-allowed;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  cursor: default;
 }
 
-.tbd-badge {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+.btn-livestream[href="TBD"]:hover {
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.btn-livestream[href="TBD"]:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 2px;
+}
+
+.countdown-badge {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
   color: var(--google-red-text);
   background: var(--bg-surface);
   border: 1px solid var(--brand-red);
-  padding: 0.5px 5px;
+  padding: 0.5px 6px;
   border-radius: 4px;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.btn-livestream:not([href="TBD"]) .tbd-badge {
+.btn-livestream[href="TBD"] .countdown-badge {
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.btn-livestream:not([href="TBD"]):hover .countdown-badge {
+  color: var(--google-red-text);
+  background: var(--bg-surface);
+  border-color: var(--bg-surface);
+}
+
+.countdown-badge.is-hidden {
   display: none;
 }
 
@@ -517,6 +545,11 @@ h1 {
 
 .session-card.bookmarked {
   border-left: 4px solid var(--google-yellow);
+}
+
+.session-card.cal-menu-open {
+  position: relative;
+  z-index: 25;
 }
 
 .card-grid {
@@ -809,10 +842,12 @@ h1 {
 }
 
 .card-footer-actions {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
 }
 
 .toggle-btn {
@@ -832,6 +867,136 @@ h1 {
 .toggle-btn:hover {
   color: var(--google-blue-hover);
   text-decoration: underline;
+}
+
+/* Session Calendar & Copy Details Actions */
+.session-utility-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.cal-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.action-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4.5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.action-pill-btn:focus-visible {
+  outline: 2px solid var(--google-blue);
+  outline-offset: 2px;
+}
+
+.cal-trigger-btn {
+  color: var(--google-blue);
+  background: var(--bg-surface);
+  border: 1px solid var(--brand-blue);
+}
+
+.cal-trigger-btn:hover,
+.cal-dropdown.open .cal-trigger-btn {
+  background: var(--google-blue-tint);
+  border-color: var(--google-blue);
+  color: var(--google-blue-text);
+}
+
+.cal-caret {
+  transition: transform 0.15s ease;
+}
+
+.cal-dropdown.open .cal-caret {
+  transform: rotate(180deg);
+}
+
+.cal-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  min-width: 185px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(32, 33, 36, 0.14), 0 1px 3px rgba(32, 33, 36, 0.08);
+  padding: 4px;
+  z-index: 25;
+}
+
+.cal-dropdown.open .cal-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.cal-menu-item:hover,
+.cal-menu-item:focus-visible {
+  background: var(--google-blue-tint);
+  color: var(--google-blue-text);
+  outline: none;
+}
+
+.cal-menu-ext {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cal-menu-item:hover .cal-menu-ext,
+.cal-menu-item:focus-visible .cal-menu-ext {
+  color: var(--google-blue-text);
+}
+
+.copy-details-btn {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+}
+
+.copy-details-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.copy-details-btn.copied {
+  background: var(--google-green-tint);
+  border-color: var(--brand-green);
+  color: var(--google-green-text);
 }
 
 mark {
@@ -893,6 +1058,15 @@ mark {
 
   .format-badge {
     margin-top: 0;
+  }
+
+  .card-footer-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .session-utility-actions {
+    margin-left: 0;
   }
 
   .marker-row {

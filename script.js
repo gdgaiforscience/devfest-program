@@ -1,4 +1,5 @@
 const TOTAL_SESSIONS = PROGRAM_ITEMS.filter(i => i.kind === 'session').length;
+const MEET_LINK = 'https://meet.google.com/kzh-xtzm-fsa';
 
 const state = {
   query: '',
@@ -10,10 +11,13 @@ const state = {
   allExpanded: false,
   activeId: null,
   copiedId: null,
+  copiedDetailsId: null,
+  openCalMenuId: null,
   expandedIds: new Set(),
   savedIds: new Set()
 };
 let copyResetTimer = null;
+let copyDetailsResetTimer = null;
 
 // Persist saved bookmarks cleanly inside iframe if localStorage is permitted
 try {
@@ -117,6 +121,175 @@ function formatTimeRange(startIso, endIso) {
   }
 }
 
+function toCalendarUtc(iso) {
+  return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+}
+
+function getSessionUrl(item) {
+  return `${window.location.href.split('#')[0]}#${item.slug}`;
+}
+
+function formatSessionDateTimeForCopy(startIso, endIso) {
+  const tz = getResolvedTimeZone();
+  const s = new Date(startIso);
+  const e = new Date(endIso);
+  try {
+    const dateFmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+    const timeFmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+    const tzShortFmt = new Intl.DateTimeFormat(undefined, {
+      timeZone: tz,
+      timeZoneName: 'short'
+    });
+    const parts = tzShortFmt.formatToParts(s);
+    const tzAbbr = (parts.find(p => p.type === 'timeZoneName') || {}).value || '';
+    const tzPretty = tz.replace(/_/g, ' ');
+    const tzLabel = tzAbbr && tzAbbr !== tzPretty
+      ? `${tzAbbr} (${tzPretty})`
+      : (tzAbbr || tzPretty);
+    const range = s.getTime() === e.getTime()
+      ? timeFmt.format(s)
+      : `${timeFmt.format(s)} – ${timeFmt.format(e)}`;
+    return {
+      date: dateFmt.format(s),
+      time: tzLabel ? `${range} ${tzLabel}` : range
+    };
+  } catch (err) {
+    return {
+      date: startIso.slice(0, 10),
+      time: `${startIso} – ${endIso}`
+    };
+  }
+}
+
+function buildSessionCopyText(item) {
+  const { date, time } = formatSessionDateTimeForCopy(item.startUtc, item.endUtc);
+  return [
+    'GDG AI for Science DEVFEST',
+    date,
+    time,
+    item.title,
+    `Google Meet joining link: ${MEET_LINK}`
+  ].join('\n');
+}
+
+function buildGoogleCalendarUrl(item) {
+  const sessionUrl = getSessionUrl(item);
+  const speakerLine = item.affiliation
+    ? `${item.speaker} (${item.affiliation})`
+    : item.speaker;
+  const plainAbs = (item.abstract || '')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1 ($2)')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const shortAbs = plainAbs.length > 500 ? `${plainAbs.slice(0, 497).trimEnd()}...` : plainAbs;
+
+  const detailsLines = [
+    'GDG AI for Science DEVFEST',
+    `Google Meet joining link: ${MEET_LINK}`,
+    '',
+    `Speaker: ${speakerLine}`,
+    `Format: ${item.format} (${item.mins} mins)`
+  ];
+  if (shortAbs) {
+    detailsLines.push('', shortAbs);
+  }
+  detailsLines.push('', `Session details: ${sessionUrl}`);
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `GDG AI for Science DEVFEST — ${item.title}`,
+    dates: `${toCalendarUtc(item.startUtc)}/${toCalendarUtc(item.endUtc)}`,
+    details: detailsLines.join('\n'),
+    location: MEET_LINK,
+    ctz: getResolvedTimeZone()
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function escapeIcsText(str) {
+  return String(str || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+function foldIcsLine(line) {
+  const encoder = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
+  if (!encoder) return line;
+  const maxBytes = 75;
+  const parts = [];
+  let current = '';
+  let currentBytes = 0;
+
+  for (const ch of line) {
+    const chBytes = encoder.encode(ch).length;
+    const limit = parts.length === 0 ? maxBytes : maxBytes - 1;
+    if (currentBytes + chBytes > limit && current.length > 0) {
+      parts.push(current);
+      current = ch;
+      currentBytes = chBytes;
+    } else {
+      current += ch;
+      currentBytes += chBytes;
+    }
+  }
+  if (current.length > 0 || parts.length === 0) {
+    parts.push(current);
+  }
+  return parts.join('\r\n ');
+}
+
+function buildSessionIcs(item) {
+  const sessionUrl = getSessionUrl(item);
+  const speakerLine = item.affiliation
+    ? `${item.speaker} (${item.affiliation})`
+    : item.speaker;
+  const descLines = [
+    'GDG AI for Science DEVFEST',
+    `Google Meet joining link: ${MEET_LINK}`,
+    '',
+    `Speaker: ${speakerLine}`,
+    `Format: ${item.format} (${item.mins} mins)`
+  ];
+  if (item.abstract) {
+    descLines.push('', item.abstract.trim());
+  }
+  descLines.push('', `Session details: ${sessionUrl}`);
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//GDG AI for Science//APAC AI for Science DevFest 2026//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${item.id}-devfest2026@gdgaiforscience`,
+    `DTSTAMP:${toCalendarUtc(new Date().toISOString())}`,
+    `DTSTART:${toCalendarUtc(item.startUtc)}`,
+    `DTEND:${toCalendarUtc(item.endUtc)}`,
+    `SUMMARY:${escapeIcsText(`GDG AI for Science DEVFEST — ${item.title}`)}`,
+    `DESCRIPTION:${escapeIcsText(descLines.join('\n'))}`,
+    `LOCATION:${escapeIcsText(MEET_LINK)}`,
+    `URL:${sessionUrl}`,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ];
+  return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+}
+
 function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -212,6 +385,7 @@ function matchesFilters(item) {
 }
 
 function render() {
+  state.openCalMenuId = null;
   const container = document.getElementById('programContainer');
   const filtered = PROGRAM_ITEMS.filter(matchesFilters);
   const sessionCount = filtered.filter(i => i.kind === 'session').length;
@@ -272,6 +446,7 @@ function render() {
     const isSaved = state.savedIds.has(item.id);
     const isTargeted = state.activeId === item.id;
     const isCopied = state.copiedId === item.id;
+    const isDetailsCopied = state.copiedDetailsId === item.id;
 
     const titleHtml = highlightText(escapeHtml(item.title), state.query);
     const speakerHtml = highlightText(escapeHtml(item.speaker), state.query);
@@ -310,7 +485,8 @@ function render() {
       : '';
 
     const hasExpandableDetails = Boolean(fullAbstractHtml || linksHtml || bioHtml);
-    const detailsSectionHtml = (previewHtml || hasExpandableDetails)
+    const googleCalUrl = buildGoogleCalendarUrl(item);
+    const abstractSectionHtml = (previewHtml || hasExpandableDetails)
       ? `
             <div class="abstract-wrap">
               ${previewHtml ? `<div class="abstract-preview">${previewHtml}</div>` : ''}
@@ -321,14 +497,86 @@ function render() {
                 ${bioHtml}
               </div>` : ''}
             </div>
-            ${hasExpandableDetails ? `
-            <div class="card-footer-actions">
-              <button class="toggle-btn" onclick="toggleCard('${item.id}')">
-                ${isExpanded ? 'Hide full abstract ▲' : (item.bio && fullAbstractHtml ? 'Read full abstract & speaker bio ▼' : (item.bio ? 'Read speaker bio ▼' : 'Read full abstract ▼'))}
-              </button>
-            </div>` : ''}
       `
       : '';
+
+    const footerActionsHtml = `
+            <div class="card-footer-actions">
+              ${hasExpandableDetails ? `
+              <button type="button" class="toggle-btn" onclick="toggleCard('${item.id}')">
+                ${isExpanded ? 'Hide full abstract ▲' : (item.bio && fullAbstractHtml ? 'Read full abstract & speaker bio ▼' : (item.bio ? 'Read speaker bio ▼' : 'Read full abstract ▼'))}
+              </button>` : '<span></span>'}
+              <div class="session-utility-actions">
+                <div class="cal-dropdown" data-cal-menu="${item.id}">
+                  <button
+                    type="button"
+                    class="action-pill-btn cal-trigger-btn"
+                    onclick="toggleCalMenu('${item.id}', event)"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-label="Add session to calendar"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                      <line x1="12" y1="14" x2="12" y2="18"></line>
+                      <line x1="10" y1="16" x2="14" y2="16"></line>
+                    </svg>
+                    <span>Add to calendar</span>
+                    <svg class="cal-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="cal-menu" role="menu" onclick="event.stopPropagation()">
+                    <a
+                      href="${escapeHtml(googleCalUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="cal-menu-item"
+                      role="menuitem"
+                      onclick="closeCalMenus()"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      <span>Google Calendar</span>
+                      <span class="cal-menu-ext" aria-hidden="true">↗</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="cal-menu-item"
+                      role="menuitem"
+                      onclick="downloadSessionIcs('${item.id}', event)"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                      <span>Download .ics</span>
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="action-pill-btn copy-details-btn ${isDetailsCopied ? 'copied' : ''}"
+                  onclick="copySessionDetails('${item.id}', event)"
+                  title="Copy session date, time, title, and Google Meet link"
+                  aria-label="Copy session details"
+                >
+                  ${isDetailsCopied
+                    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Copied!</span>`
+                    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy details</span>`
+                  }
+                </button>
+              </div>
+            </div>
+    `;
 
     html += `
       <article class="session-card ${isExpanded ? 'expanded' : ''} ${isTargeted ? 'targeted' : ''} ${isSaved ? 'bookmarked' : ''}" id="${escapeHtml(item.slug)}" data-session-id="${item.id}">
@@ -374,7 +622,8 @@ function render() {
               <span class="speaker-name">${speakerHtml}</span>
               ${affHtml ? `<span>·</span><span class="speaker-aff">${affHtml}</span>` : ''}
             </div>
-            ${detailsSectionHtml}
+            ${abstractSectionHtml}
+            ${footerActionsHtml}
           </div>
         </div>
       </article>
@@ -502,6 +751,72 @@ window.shareSession = function (id, ev) {
   }, 2000);
 };
 
+window.closeCalMenus = function () {
+  document.querySelectorAll('.cal-dropdown.open').forEach(dd => {
+    dd.classList.remove('open');
+    const trigger = dd.querySelector('.cal-trigger-btn');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+  document.querySelectorAll('.session-card.cal-menu-open').forEach(card => {
+    card.classList.remove('cal-menu-open');
+  });
+  state.openCalMenuId = null;
+};
+
+window.toggleCalMenu = function (id, ev) {
+  if (ev) ev.stopPropagation();
+  const wasOpen = state.openCalMenuId === id;
+  closeCalMenus();
+  if (wasOpen) return;
+
+  const dd = document.querySelector(`.cal-dropdown[data-cal-menu="${id}"]`);
+  if (!dd) return;
+  dd.classList.add('open');
+  const trigger = dd.querySelector('.cal-trigger-btn');
+  if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  const card = dd.closest('.session-card');
+  if (card) card.classList.add('cal-menu-open');
+  state.openCalMenuId = id;
+};
+
+window.downloadSessionIcs = function (id, ev) {
+  if (ev) ev.stopPropagation();
+  closeCalMenus();
+  const item = PROGRAM_ITEMS.find(i => i.kind === 'session' && i.id === id);
+  if (!item) return;
+
+  const icsContent = buildSessionIcs(item);
+  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `devfest-2026-${item.slug}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+window.copySessionDetails = function (id, ev) {
+  if (ev) ev.stopPropagation();
+  closeCalMenus();
+  const item = PROGRAM_ITEMS.find(i => i.kind === 'session' && i.id === id);
+  if (!item) return;
+
+  const text = buildSessionCopyText(item);
+  copyTextToClipboard(text);
+  state.copiedDetailsId = item.id;
+  render();
+
+  if (copyDetailsResetTimer) clearTimeout(copyDetailsResetTimer);
+  copyDetailsResetTimer = setTimeout(() => {
+    if (state.copiedDetailsId === item.id) {
+      state.copiedDetailsId = null;
+      render();
+    }
+  }, 2000);
+};
+
 window.toggleCard = function (id) {
   if (state.allExpanded) {
     state.allExpanded = false;
@@ -535,6 +850,85 @@ window.resetAllFilters = function () {
   render();
 };
 
+function formatCountdownDuration(diffMs) {
+  const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const pad = n => String(n).padStart(2, '0');
+  if (days > 0) return `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+  if (hours > 0) return `${hours}h ${pad(mins)}m ${pad(secs)}s`;
+  return `${mins}m ${pad(secs)}s`;
+}
+
+let refreshLivestreamCountdown = null;
+
+function initLivestreamCountdown() {
+  const btn = document.getElementById('livestreamBtn');
+  const label = document.getElementById('livestreamLabel');
+  const badge = document.getElementById('livestreamCountdown');
+  if (!btn || !label || !badge) return;
+
+  const timedItems = PROGRAM_ITEMS.filter(i => i.startUtc && i.endUtc);
+  const startTimes = timedItems.map(i => Date.parse(i.startUtc)).filter(Number.isFinite);
+  const endTimes = timedItems.map(i => Date.parse(i.endUtc)).filter(Number.isFinite);
+  const startMs = startTimes.length ? Math.min(...startTimes) : Date.parse('2026-11-27T01:00:00Z');
+  const endMs = endTimes.length ? Math.max(...endTimes) : Date.parse('2026-11-28T13:20:00Z');
+  const startIso = new Date(startMs).toISOString();
+
+  let timerId = null;
+
+  function update() {
+    const isTbd = btn.getAttribute('href') === 'TBD';
+    if (isTbd) {
+      btn.setAttribute('aria-disabled', 'true');
+    } else {
+      btn.removeAttribute('aria-disabled');
+    }
+
+    const now = Date.now();
+    const startInfo = formatSessionDateTimeForCopy(startIso, startIso);
+
+    if (now < startMs) {
+      label.textContent = isTbd ? 'Live Stream' : 'Join the Live Stream';
+      badge.textContent = `Starts in ${formatCountdownDuration(startMs - now)}`;
+      badge.classList.remove('is-hidden');
+      btn.title = isTbd
+        ? `Starts ${startInfo.date} at ${startInfo.time} — live stream link coming soon`
+        : `Join the live stream — starts ${startInfo.date} at ${startInfo.time}`;
+    } else if (now <= endMs) {
+      label.textContent = isTbd ? 'Live Stream' : 'Join the Live Stream';
+      badge.textContent = isTbd ? 'In progress · Link TBD' : 'LIVE';
+      badge.classList.remove('is-hidden');
+      btn.title = isTbd
+        ? 'DevFest is in progress — live stream link coming soon'
+        : 'Join the Live Stream now';
+    } else {
+      label.textContent = isTbd ? 'Live Stream' : 'Join the Live Stream';
+      if (isTbd) {
+        badge.textContent = 'Event ended';
+        badge.classList.remove('is-hidden');
+      } else {
+        badge.classList.add('is-hidden');
+      }
+      btn.title = isTbd
+        ? 'APAC AI for Science DevFest 2026 has concluded'
+        : 'Open the live stream page';
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+  }
+
+  refreshLivestreamCountdown = update;
+  update();
+  if (Date.now() <= endMs) {
+    timerId = setInterval(update, 1000);
+  }
+}
+
 // Wire up interactive controls
 document.addEventListener('DOMContentLoaded', () => {
   // Update local timezone label with detected city/code
@@ -548,6 +942,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   populateFormatOptions();
   saveBookmarks();
+  initLivestreamCountdown();
 
   const searchInput = document.getElementById('searchInput');
   const clearBtn = document.getElementById('clearSearchBtn');
@@ -574,6 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tzSelect').addEventListener('change', e => {
     state.tz = e.target.value;
     render();
+    if (refreshLivestreamCountdown) refreshLivestreamCountdown();
   });
 
   document.querySelectorAll('.day-tab').forEach(btn => {
@@ -602,6 +998,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('resetFiltersBtn').addEventListener('click', window.resetAllFilters);
   window.addEventListener('hashchange', () => applyDeepLinkFromUrl(true));
+  document.addEventListener('click', () => {
+    if (state.openCalMenuId) closeCalMenus();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.openCalMenuId) closeCalMenus();
+  });
 
   render();
   const initialTarget = applyDeepLinkFromUrl(false);
