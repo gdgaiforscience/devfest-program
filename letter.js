@@ -83,10 +83,10 @@ const SESSION_SCHEDULE_META = {
     utcTime: '04:00 - 04:30',
     aedtTime: '15:00 - 15:30'
   },
-  s09: {
+  s45: {
     fullFormat: 'Talk (25m + 5m Q&A)',
     localTime: '10:00 - 10:30 (UTC+5:30 IST - India)',
-    deliveryMode: 'Open to Both (Virtual & In-Person)',
+    deliveryMode: 'Virtual / Online (Streamed globally)',
     dayLabel: 'Day 1',
     dateLabel: 'Friday, 27 November 2026',
     utcTime: '04:30 - 05:00',
@@ -290,32 +290,32 @@ const SESSION_SCHEDULE_META = {
     utcTime: '07:10 - 07:40',
     aedtTime: '18:10 - 18:40'
   },
-  s36: {
-    fullFormat: 'Workshop (60m)',
-    localTime: '08:40 - 09:40 (Morocco (UTC+1))',
-    deliveryMode: 'Virtual / Online (Streamed globally)',
+  s42: {
+    fullFormat: 'Talk (25m + 5m Q&A)',
+    localTime: '13:10 - 13:40 (UTC+5:30 IST - India)',
+    deliveryMode: 'Open to Both (Virtual & In-Person)',
     dayLabel: 'Day 2',
     dateLabel: 'Saturday, 28 November 2026',
-    utcTime: '07:40 - 08:40',
-    aedtTime: '18:40 - 19:40'
+    utcTime: '07:40 - 08:10',
+    aedtTime: '18:40 - 19:10'
   },
   s37: {
     fullFormat: 'Talk (25m + 5m Q&A)',
-    localTime: '14:10 - 14:40 (UTC+5:30 IST - India)',
+    localTime: '13:40 - 14:10 (UTC+5:30 IST - India)',
+    deliveryMode: 'Virtual / Online (Streamed globally)',
+    dayLabel: 'Day 2',
+    dateLabel: 'Saturday, 28 November 2026',
+    utcTime: '08:10 - 08:40',
+    aedtTime: '19:10 - 19:40'
+  },
+  s38: {
+    fullFormat: 'Talk (25m + 5m Q&A)',
+    localTime: '09:40 - 10:10 (Morocco (UTC+1))',
     deliveryMode: 'Virtual / Online (Streamed globally)',
     dayLabel: 'Day 2',
     dateLabel: 'Saturday, 28 November 2026',
     utcTime: '08:40 - 09:10',
     aedtTime: '19:40 - 20:10'
-  },
-  s38: {
-    fullFormat: 'Talk (25m + 5m Q&A)',
-    localTime: '10:10 - 10:40 (Morocco (UTC+1))',
-    deliveryMode: 'Virtual / Online (Streamed globally)',
-    dayLabel: 'Day 2',
-    dateLabel: 'Saturday, 28 November 2026',
-    utcTime: '09:10 - 09:40',
-    aedtTime: '20:10 - 20:40'
   },
   s39: {
     fullFormat: 'Talk (25m + 5m Q&A)',

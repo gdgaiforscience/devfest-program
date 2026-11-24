@@ -23,7 +23,7 @@ const PROGRAM_ITEMS = [
     "ist": "6:40 AM - 7:10 AM",
     "mins": 30,
     "format": "Talk",
-    "speaker": "Nevasini Sasikumar",
+    "speaker": "Ms. Nevasini Sasikumar",
     "designation": "Machine learning researcher",
     "affiliation": "Speaking in a personal capacity",
     "title": "Evaluating transfer learning for clinical NER across languages",
@@ -116,8 +116,8 @@ const PROGRAM_ITEMS = [
     "mins": 30,
     "format": "Talk",
     "speaker": "Dr. Raju Varanasi & Temuulen Tuguldur",
-    "designation": "Professor (Hon) Deakin University; PhD candidate, Deakin University",
-    "affiliation": "Data De-Light P/L",
+    "designation": "Professor (Hon) Deakin University & PhD candidate, Deakin University",
+    "affiliation": "Data De-Light P/L, Deakin University",
     "title": "From public data to policy development -AusInsight using Data Commons by Google",
     "tracks": [
       "SciComm & Policy"
@@ -312,7 +312,7 @@ const PROGRAM_ITEMS = [
     "jst": "12:40 PM - 1:00 PM",
     "ist": "9:10 AM - 9:30 AM",
     "mins": 20,
-    "title": "Morning Break · APAC Alignment"
+    "title": "First Break · APAC Alignment"
   },
   {
     "id": "s08",
@@ -344,8 +344,8 @@ const PROGRAM_ITEMS = [
     ]
   },
   {
-    "id": "s09",
-    "slug": "pravitha-kasu-sivanandan",
+    "id": "s45",
+    "slug": "pimmy-gandotra",
     "kind": "session",
     "day": 1,
     "startUtc": "2026-11-27T04:30:00Z",
@@ -355,19 +355,20 @@ const PROGRAM_ITEMS = [
     "ist": "10:00 AM - 10:30 AM",
     "mins": 30,
     "format": "Talk",
-    "speaker": "Ms. Pravitha Kasu Sivanandan",
-    "designation": "Statistical Programmer",
-    "affiliation": "Statnomos Technologies",
-    "title": "Visual Pre-Migration Assessment and LLM-Assisted SAS-to-R Conversion Framework for ADaM Programs",
+    "speaker": "Ms. Pimmy Gandotra",
+    "designation": "Manager, 5G Analytics and Standards",
+    "affiliation": "Bharti Airtel",
+    "title": "AI-Native Networks and Emerging Technologies: Research Frontiers Towards Intelligent, Autonomous and Inclusive Connectivity",
     "tracks": [
-      "AI → Science"
+      "DeepTech & Quantum",
+      "SciComm & Policy"
     ],
-    "abstract": "Migration of ADaM programs from SAS to R requires substantial effort before coding begins, particularly when programmers must interpret complex derivations, understand legacy design decisions, and navigate SAS-specific processing patterns embedded within code that has evolved over many years.\nThis work proposes a visual pre-migration assessment framework that leverages existing SAS ADaM programs, ADaM specifications, source SDTM datasets, and associated metadata to make migration complexity visible before R development begins. The framework identifies and visualizes cross-domain dependencies, merge structures, conditional derivations, ordering dependencies, missing-value & date handling and SAS-specific constructs such as arrays, macros, and PROC SQL.\nIt converts years of programming knowledge into interactive maps; aids programmers understand code and data relationships before coding in R. These visualizations help teams pinpoint migration hotspots and develop targeted review strategies. Additionally, the framework uses Large Language Models (LLMs) to enhance migration readiness, providing explanations of derivation logic, summarizing SAS program intent, and highlighting SAS-to-R semantic differences. By using structured metadata for LLM prompts, it improves clarity and aids in code translation by contextualizing data dependencies.\nAn interactive R Shiny interface combines visualization and AI capabilities into a unified workflow, highlighting key semantic differences between SAS and R. Future enhancements will offer R implementation guidance, automate migration test scenarios, and ensure traceability from pre-migration assessments to SAS-to-R reconciliation, fostering a scalable and auditable migration process.",
-    "bio": "Pravitha Kasu Sivanandan is a Statistical Programmer at Statnomos Technologies, where she works on clinical data standards and statistical programming, with a growing focus on AI-assisted SAS-to-R conversion for CDISC ADaM workflows. She is developing a visual pre-migration assessment framework that explores how large language models (LLMs) can help analyze programming logic, study specifications, source datasets and metadata to identify complexities and potential inconsistencies before migration.\n\nWith an academic background in Bioinformatics and Biotechnology, she brings experience in cancer genomics, clinical variant interpretation and biomedical research, complemented by research experience in augmented-reality-based presurgical planning at IIT Madras. Her interests lie in applying AI responsibly to scientific and clinical data workflows, with an emphasis on transparency, interpretability, and human oversight.\n\nBeyond her professional work, she enjoys exploring new places and cultures, engaging with people from diverse backgrounds, pursuing lifelong learning, capturing perspectives through photography, discovering music, learning the ukulele and exploring her creativity through cooking.",
+    "abstract": "We are entering an era where connectivity and intelligence are converging to reshape how societies, industries and governments operate. Emerging technologies such as 5G-Advanced, 6G, Non-Terrestrial Networks, edge computing, IoT and quantum technologies are expanding what networks can deliver, from ubiquitous coverage to ultra-reliable, real-time services. At the heart of this transformation is Artificial Intelligence, which is evolving from an add-on feature into the core foundation of next-generation systems. AI-native networks will be able to self-optimise, predict faults, manage interference and allocate resources autonomously, making operations more efficient and resilient. Edge intelligence brings AI closer to users, enabling instant decision-making for applications in healthcare, agriculture, manufacturing, banking and smart cities. Satellite and terrestrial integration, powered by AI, promises to close the digital divide by connecting the remotest regions. At the same time, these advances raise important questions of trust, cybersecurity, data privacy and responsible AI governance. Standards, policy and international collaboration, such as the India–UK partnership in connectivity and innovation, will be essential to shaping this future responsibly. This talk explores how emerging technologies and AI are together building intelligent, secure and inclusive networks of the future. It also highlights the opportunities ahead for industry, academia and government to co-create solutions with real-world impact.",
+    "bio": "Most breakthrough wireless technology never reaches the people it was built for. It stalls somewhere between the research lab, the standards meeting, and the live network.\n\nI've seen this gap from every side. Researchers publish ideas operators can't deploy. Standards take years to settle, and vendors and operators often speak different languages. Meanwhile, in live networks, problems like atmospheric ducting quietly degrade service for millions, while the fix sits in a paper or a 3GPP release no one has had time to implement.\n\nBridging that gap is my work.\n\nI'm a telecom professional with a PhD in Communication Engineering and 7+ years across research, standardization, and deployment. As Manager – 5G Technologies & Strategy at Bharti Airtel, I turn next-generation capabilities into working networks:\n\n→ Partnered with Ericsson, Nokia, and Samsung to deploy closed-loop AI/ML interference management in a live multi-vendor network\n\n→ Lead 5G-Advanced features strategy discussions with global vendors to shape the technology roadmap\n\nBefore that, I helped build India's Indigenous 5G Testbed at IIT Delhi, delivering MEC and network slicing platforms alongside DoT, MeitY, operators, and vendors.\n\nI've contributed to standards through 3GPP, ITU, and TSDSI, published 20+ papers in IEEE, Elsevier, and Wiley journals, won the COMSNETS 2022 Best Paper Award, and hold multiple patents in wireless communications.\n\nExpertise: 5G Advanced, 6G, Non-Terrestrial Networks, Network Slicing, MEC, and Tactile Internet, AI and automation\n\nWhat drives me is simple: technology only matters when it works for people.",
     "resourceLinks": [],
     "speakerLinks": [
       {
-        "url": "https://www.linkedin.com/in/pravitha-k-sivanandan-7b2643165/",
+        "url": "https://www.linkedin.com/in/pimmy-gandotra-26ba81aa/",
         "label": "LinkedIn"
       }
     ]
@@ -536,7 +537,7 @@ const PROGRAM_ITEMS = [
     "jst": "4:00 PM - 4:20 PM",
     "ist": "12:30 PM - 12:50 PM",
     "mins": 20,
-    "title": "Afternoon Break · India Noon Alignment"
+    "title": "Second Break · India Noon Alignment"
   },
   {
     "id": "s16",
@@ -1031,7 +1032,7 @@ const PROGRAM_ITEMS = [
     "jst": "1:40 PM - 2:00 PM",
     "ist": "10:10 AM - 10:30 AM",
     "mins": 20,
-    "title": "APAC Lunch Break · East Asia & India Alignment"
+    "title": "First Break · APAC Alignment"
   },
   {
     "id": "s32",
@@ -1203,30 +1204,30 @@ const PROGRAM_ITEMS = [
     ]
   },
   {
-    "id": "s36",
-    "slug": "sara-el-ateif",
+    "id": "s42",
+    "slug": "ankit-mathur",
     "kind": "session",
     "day": 2,
     "startUtc": "2026-11-28T07:40:00Z",
-    "endUtc": "2026-11-28T08:40:00Z",
-    "aedt": "6:40 PM - 7:40 PM",
-    "jst": "4:40 PM - 5:40 PM",
-    "ist": "1:10 PM - 2:10 PM",
-    "mins": 60,
-    "format": "Workshop",
-    "speaker": "Prof. Sara El-Ateif",
-    "designation": "Assistant Professor",
-    "affiliation": "ENSIASD, Ibn Zohr University",
-    "title": "AI for Health & Life Sciences",
+    "endUtc": "2026-11-28T08:10:00Z",
+    "aedt": "6:40 PM - 7:10 PM",
+    "jst": "4:40 PM - 5:10 PM",
+    "ist": "1:10 PM - 1:40 PM",
+    "mins": 30,
+    "format": "Talk",
+    "speaker": "Mr. Ankit Mathur",
+    "designation": "Associate Vice President",
+    "affiliation": "NatWest Group",
+    "title": "Guardrails Before Gains: Responsible AI in Banking",
     "tracks": [
-      "AI → Science"
+      "Responsible AI"
     ],
-    "abstract": "Artificial Intelligence is rapidly accelerating discovery in the health and life sciences, moving from general-purpose models to highly specialized tools. This session provides a concise introduction to Google's family of open-weight models specifically adapted for the complexities of medicine and biology. We will explore the capabilities of models such as MedGemma, a collection of variants trained for advanced medical text and image comprehension, and TxGemma, which is designed to accelerate therapeutic development. Beyond the theory, the second half of this workshop will serve as a practical, quick-start guide. Given that these are open-weight models, we will demonstrate how to access, load, and begin experimenting with them within Google's ecosystem, including practical workflows in Vertex AI Model Garden, Kaggle, and Google Colab. Attendees will leave with a clear understanding of what these models are and the first steps needed to leverage them for their own research and development.",
-    "bio": "Dr. Sara El-Ateif is a Maître de Conférences in AI and Big Data at ENSIASD, Ibn Zohr University (Agadir, Morocco). She holds a PhD in Computer Science with a specialisation in multimodal deep learning, bridging theoretical AI and real-world applications. As a Google Developer Expert (GDE) in AI and a certified NVIDIA Deep Learning Institute (DLI) Instructor, she is deeply invested in advancing the field through both research and education, currently coordinating and mentoring over 120 engineering students.",
+    "abstract": "Session is inclined towards responsible adoption of AI as per regulations and laws defined by governments and organisations. The session would be based on the Guardrails/Operational limits which should be applied around AI based applications. This would spread awareness about laws and regulations which AI implementations should abide by and showcase what stages this implementation should follow (at least)",
+    "bio": "I am professional for Artificial Intelligence, Automation and Performance improvements of applications across multiple domains of implementations. I have been part of AI for Science for past few years and attended some events related to DNA mapping, Antigravity for developers and others. My interest is towards responsible adoption of AI as per regulations and laws defined by governments and organisations.",
     "resourceLinks": [],
     "speakerLinks": [
       {
-        "url": "https://www.linkedin.com/in/sara-el-ateif",
+        "url": "https://www.linkedin.com/in/ankitmathur111",
         "label": "LinkedIn"
       }
     ]
@@ -1236,11 +1237,11 @@ const PROGRAM_ITEMS = [
     "slug": "ameet-vaman-revankar",
     "kind": "session",
     "day": 2,
-    "startUtc": "2026-11-28T08:40:00Z",
-    "endUtc": "2026-11-28T09:10:00Z",
-    "aedt": "7:40 PM - 8:10 PM",
-    "jst": "5:40 PM - 6:10 PM",
-    "ist": "2:10 PM - 2:40 PM",
+    "startUtc": "2026-11-28T08:10:00Z",
+    "endUtc": "2026-11-28T08:40:00Z",
+    "aedt": "7:10 PM - 7:40 PM",
+    "jst": "5:10 PM - 5:40 PM",
+    "ist": "1:40 PM - 2:10 PM",
     "mins": 30,
     "format": "Talk",
     "speaker": "Dr. Ameet Vaman Revankar",
@@ -1265,11 +1266,11 @@ const PROGRAM_ITEMS = [
     "slug": "sara-el-hour",
     "kind": "session",
     "day": 2,
-    "startUtc": "2026-11-28T09:10:00Z",
-    "endUtc": "2026-11-28T09:40:00Z",
-    "aedt": "8:10 PM - 8:40 PM",
-    "jst": "6:10 PM - 6:40 PM",
-    "ist": "2:40 PM - 3:10 PM",
+    "startUtc": "2026-11-28T08:40:00Z",
+    "endUtc": "2026-11-28T09:10:00Z",
+    "aedt": "7:40 PM - 8:10 PM",
+    "jst": "5:40 PM - 6:10 PM",
+    "ist": "2:10 PM - 2:40 PM",
     "mins": 30,
     "format": "Talk",
     "speaker": "Ms. Sara El Hour",
@@ -1292,13 +1293,13 @@ const PROGRAM_ITEMS = [
   {
     "kind": "break",
     "day": 2,
-    "startUtc": "2026-11-28T09:40:00Z",
+    "startUtc": "2026-11-28T09:10:00Z",
     "endUtc": "2026-11-28T10:00:00Z",
-    "aedt": "8:40 PM - 9:00 PM",
-    "jst": "6:40 PM - 7:00 PM",
-    "ist": "3:10 PM - 3:30 PM",
-    "mins": 20,
-    "title": "Afternoon Break · India Noon Alignment"
+    "aedt": "8:10 PM - 9:00 PM",
+    "jst": "6:10 PM - 7:00 PM",
+    "ist": "2:40 PM - 3:30 PM",
+    "mins": 50,
+    "title": "Second Break · India Noon Alignment"
   },
   {
     "id": "s39",
