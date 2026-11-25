@@ -658,8 +658,8 @@ const PROGRAM_ITEMS = [
     ]
   },
   {
-    "id": "s35",
-    "slug": "suthikshn-kumar-c-r",
+    "id": "s21",
+    "slug": "badal-nyalang",
     "kind": "session",
     "day": 1,
     "startUtc": "2026-11-27T08:50:00Z",
@@ -669,24 +669,23 @@ const PROGRAM_ITEMS = [
     "ist": "2:20 PM - 2:30 PM",
     "mins": 10,
     "format": "Lightning / Demo",
-    "speaker": "Prof. Suthikshn Kumar C.R.",
-    "designation": "Professor",
-    "affiliation": "Defence Institute of Advanced Technology",
-    "title": "Design and Development of LLM-Guru: A Multimodal AI Avatar for Large Language Model Education",
+    "speaker": "Mr. Badal Nyalang",
+    "designation": "Director",
+    "affiliation": "MWire Labs",
+    "title": "Ground Realities of Collecting Language Data in Northeast India",
     "tracks": [
       "SciComm & Policy"
     ],
-    "abstract": "The technological  advancement of Large Language Models (LLMs) has created a growing need for accessible and engaging educational approaches that help learners understand their underlying concepts, architectures, and practical applications.  This talk  presents LLM-Guru, a multimodal AI avatar designed to support the teaching and learning of LLMs through an interactive and engaging educational experience. The proposed system aims to combine AI-generated explanations with avatar-based presentation to make complex LLM concepts more accessible to learners with different levels of technical expertise. The learning approach focuses on explaining fundamental concepts, illustrating technical principles, and supporting learners in exploring topics related to LLM architectures, prompt engineering, retrieval-augmented generation, fine-tuning, and AI agents. By integrating conversational interaction with multimodal content delivery, LLM-Guru provides an alternative to conventional text-centric learning interfaces. This talk describes the motivation, design objectives, system architecture, and potential applications of the LLM-Guru. It also identifies key challenges associated with educational accuracy, response reliability, learner engagement, and the evaluation of AI-assisted learning. LLM-Guru offers a foundation for exploring avatar-based AI education and highlights opportunities for developing more interactive and accessible approaches to learning emerging AI technologies. Future work will evaluate the system's instructional effectiveness, technical reliability, usability, and impact on learner understanding.\n\nWeblink: https://llm-guru-ai-avatar-llm-instructor.ai.studio/",
-    "bio": "Dr. CRS Kumar is currently Professor in the Department of Computer Science and Engineering (DIAT), DRDO, Ministry of Defence, GOI. His areas of interest are in AI, Cyber Security, Virtual Reality/Augmented Reality and Game Theory. He is a Fellow of IETE, Fellow of Institution of Engineers, Fellow of BCS, Senior Member of IEEE,  Chartered Engineer(Institution of Engineers), Distinguished Visitor Program(DVP) Speaker of IEEE Computer Society, Lean Six Sigma Green Belt, Certified Independent Director( Ministry of Corporate Affairs/IICA Databank).  He has also earned PhD, MTech, MBA, BE, PGP Certificates from  University of Melbourne, IITM, Bangalore University, Rutgers University, Massachusetts Institute of Technology(MIT) ,  University of Texas at Austin and Stanford Univerisity. Prof Kumar is top 1% ranked in Global Machine Learning coding competitions. He has supervised number of sponsored and student projects in AI and ML.",
-    "resourceLinks": [
-      {
-        "url": "https://llm-guru-ai-avatar-llm-instructor.ai.studio/",
-        "label": "Website"
-      }
-    ],
+    "abstract": "Northeast India has over 200 languages, and most have almost no digital data. Without data, speech and language AI cannot serve these communities. This lightning talk is about what it takes to fix that. We share how MWire Labs finds speakers, gets informed consent, records in noisy and low-connectivity settings, and handles dialect variation and missing standard spellings. We cover what went wrong, what quality checks caught, and what we would do differently. The goal is a practical playbook for anyone building datasets for under-resourced languages. Datasets and models are open on Hugging Face where possible.",
+    "bio": "Badal Nyalang is the Founder and Director of MWire Labs, a research and AI deployment lab in Shillong, India. The lab builds foundational language AI for the 220+ indigenous languages of Northeast India, including speech recognition, translation, tokenizers and embeddings. He is an ACM Certified Reviewer and has reviewed for ACM, IEEE Access, ECCV and NeurIPS workshops. He holds an Advanced Certification in Applied Data Science, ML and AI from IIT Guwahati.",
+    "resourceLinks": [],
     "speakerLinks": [
       {
-        "url": "https://www.linkedin.com/in/cr-suthikshn-kumar-a56544170/",
+        "url": "https://mwirelabs.com/",
+        "label": "Website"
+      },
+      {
+        "url": "https://linkedin.com/in/badal-nyalang/",
         "label": "LinkedIn"
       }
     ]
@@ -725,39 +724,6 @@ const PROGRAM_ITEMS = [
       {
         "url": "https://www.digitalzentrum-spreeland.de/Ueber-uns/Ansprechpartner/BTU-Cottbus-Senftenberg/Dr-Svetlana-Meissner.html",
         "label": "Website"
-      }
-    ]
-  },
-  {
-    "id": "s21",
-    "slug": "badal-nyalang",
-    "kind": "session",
-    "day": 1,
-    "startUtc": "2026-11-27T10:00:00Z",
-    "endUtc": "2026-11-27T10:10:00Z",
-    "aedt": "9:00 PM - 9:10 PM",
-    "jst": "7:00 PM - 7:10 PM",
-    "ist": "3:30 PM - 3:40 PM",
-    "mins": 10,
-    "format": "Lightning / Demo",
-    "speaker": "Mr. Badal Nyalang",
-    "designation": "Director",
-    "affiliation": "MWire Labs",
-    "title": "Ground Realities of Collecting Language Data in Northeast India",
-    "tracks": [
-      "SciComm & Policy"
-    ],
-    "abstract": "Northeast India has over 200 languages, and most have almost no digital data. Without data, speech and language AI cannot serve these communities. This lightning talk is about what it takes to fix that. We share how MWire Labs finds speakers, gets informed consent, records in noisy and low-connectivity settings, and handles dialect variation and missing standard spellings. We cover what went wrong, what quality checks caught, and what we would do differently. The goal is a practical playbook for anyone building datasets for under-resourced languages. Datasets and models are open on Hugging Face where possible.",
-    "bio": "Badal Nyalang is the Founder and Director of MWire Labs, a research and AI deployment lab in Shillong, India. The lab builds foundational language AI for the 220+ indigenous languages of Northeast India, including speech recognition, translation, tokenizers and embeddings. He is an ACM Certified Reviewer and has reviewed for ACM, IEEE Access, ECCV and NeurIPS workshops. He holds an Advanced Certification in Applied Data Science, ML and AI from IIT Guwahati.",
-    "resourceLinks": [],
-    "speakerLinks": [
-      {
-        "url": "https://mwirelabs.com/",
-        "label": "Website"
-      },
-      {
-        "url": "https://linkedin.com/in/badal-nyalang/",
-        "label": "LinkedIn"
       }
     ]
   },
