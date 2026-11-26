@@ -350,6 +350,97 @@ function getFormatClass(fmt) {
   return 'fmt-lightning';
 }
 
+function getItemProgressState(item, nowMs = Date.now()) {
+  const startMs = Date.parse(item.startUtc);
+  const endMs = Date.parse(item.endUtc);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return 'upcoming';
+  if (nowMs >= endMs) return 'completed';
+  if (nowMs >= startMs) return 'active';
+  return 'upcoming';
+}
+
+function buildSessionStatusBadgeHtml(progressState) {
+  if (progressState === 'active') {
+    return `<span class="session-status-badge status-live"><span class="live-dot" aria-hidden="true"></span>Live now</span>`;
+  }
+  if (progressState === 'completed') {
+    return `<span class="session-status-badge status-completed">Completed</span>`;
+  }
+  return '';
+}
+
+function buildMarkerStatusBadgeHtml(progressState) {
+  if (progressState === 'active') {
+    return `<span class="session-status-badge status-live marker-status-badge"><span class="live-dot" aria-hidden="true"></span>Now</span>`;
+  }
+  if (progressState === 'completed') {
+    return `<span class="session-status-badge status-completed marker-status-badge">Completed</span>`;
+  }
+  return '';
+}
+
+function buildJoinButtonHtml(item, progressState) {
+  if (progressState !== 'active') return '';
+  return `<a
+    href="${escapeHtml(MEET_LINK)}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="join-session-btn"
+    onclick="event.stopPropagation()"
+    title="Join the active session on Google Meet"
+    aria-label="Join active session: ${escapeHtml(item.title)}"
+  >
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+    </svg>
+    <span>Join</span>
+    <span aria-hidden="true">↗</span>
+  </a>`;
+}
+
+function syncSessionProgressStates() {
+  const nowMs = Date.now();
+
+  document.querySelectorAll('.session-card[data-session-id]').forEach(card => {
+    const id = card.dataset.sessionId;
+    const item = PROGRAM_ITEMS.find(i => i.kind === 'session' && i.id === id);
+    if (!item) return;
+
+    const nextState = getItemProgressState(item, nowMs);
+    if (card.dataset.progressState === nextState) return;
+
+    card.dataset.progressState = nextState;
+    card.classList.toggle('is-completed', nextState === 'completed');
+    card.classList.toggle('is-active-session', nextState === 'active');
+
+    const statusSlot = card.querySelector('.session-status-slot');
+    if (statusSlot) {
+      statusSlot.innerHTML = buildSessionStatusBadgeHtml(nextState);
+    }
+    const joinSlot = card.querySelector('.join-session-slot');
+    if (joinSlot) {
+      joinSlot.innerHTML = buildJoinButtonHtml(item, nextState);
+    }
+  });
+
+  document.querySelectorAll('.marker-row[data-start-utc]').forEach(row => {
+    const nextState = getItemProgressState({
+      startUtc: row.dataset.startUtc,
+      endUtc: row.dataset.endUtc
+    }, nowMs);
+    if (row.dataset.progressState === nextState) return;
+
+    row.dataset.progressState = nextState;
+    row.classList.toggle('is-completed', nextState === 'completed');
+    row.classList.toggle('is-active-session', nextState === 'active');
+
+    const statusSlot = row.querySelector('.marker-status-slot');
+    if (statusSlot) {
+      statusSlot.innerHTML = buildMarkerStatusBadgeHtml(nextState);
+    }
+  });
+}
+
 function matchesFilters(item) {
   if (item.kind !== 'session') {
     // Show schedule breaks only when browsing full unfiltered schedule
@@ -411,6 +502,7 @@ function render() {
 
   let html = '';
   let currentDay = null;
+  const nowMs = Date.now();
 
   filtered.forEach(item => {
     if (item.day !== currentDay) {
@@ -430,13 +522,15 @@ function render() {
     }
 
     const tInfo = formatTimeRange(item.startUtc, item.endUtc);
+    const progressState = getItemProgressState(item, nowMs);
 
     if (item.kind !== 'session') {
       const icon = item.kind === 'break' ? '☕' : (item.kind === 'open' ? '🎬' : '🏁');
       html += `
-        <div class="marker-row">
+        <div class="marker-row ${progressState === 'completed' ? 'is-completed' : ''} ${progressState === 'active' ? 'is-active-session' : ''}" data-start-utc="${escapeHtml(item.startUtc)}" data-end-utc="${escapeHtml(item.endUtc)}" data-progress-state="${progressState}">
           <span class="marker-time">${escapeHtml(tInfo.range || item.aedt)}</span>
           <span>${icon} ${escapeHtml(item.title)}</span>
+          <span class="marker-status-slot">${buildMarkerStatusBadgeHtml(progressState)}</span>
         </div>
       `;
       return;
@@ -579,7 +673,7 @@ function render() {
     `;
 
     html += `
-      <article class="session-card ${isExpanded ? 'expanded' : ''} ${isTargeted ? 'targeted' : ''} ${isSaved ? 'bookmarked' : ''}" id="${escapeHtml(item.slug)}" data-session-id="${item.id}">
+      <article class="session-card ${isExpanded ? 'expanded' : ''} ${isTargeted ? 'targeted' : ''} ${isSaved ? 'bookmarked' : ''} ${progressState === 'completed' ? 'is-completed' : ''} ${progressState === 'active' ? 'is-active-session' : ''}" id="${escapeHtml(item.slug)}" data-session-id="${item.id}" data-progress-state="${progressState}">
         <div class="card-grid">
           <div class="time-col">
             <div>
@@ -587,12 +681,14 @@ function render() {
               <div class="time-date-sub">${escapeHtml(tInfo.sub)}</div>
             </div>
             <span class="format-badge ${getFormatClass(item.format)}">${escapeHtml(item.format)} · ${item.mins}m</span>
+            <div class="session-status-slot">${buildSessionStatusBadgeHtml(progressState)}</div>
           </div>
 
           <div class="content-col">
             <div class="card-top-row">
               <h3 class="session-title" ${hasExpandableDetails ? `onclick="toggleCard('${item.id}')"` : ''}>${titleHtml}</h3>
               <div class="card-top-actions">
+                <span class="join-session-slot">${buildJoinButtonHtml(item, progressState)}</span>
                 <a
                   href="#${escapeHtml(item.slug)}"
                   class="link-btn ${isTargeted ? 'active' : ''} ${isCopied ? 'copied' : ''}"
@@ -880,6 +976,7 @@ function initLivestreamCountdown() {
   let timerId = null;
 
   function update() {
+    syncSessionProgressStates();
     const isTbd = btn.getAttribute('href') === 'TBD';
     if (isTbd) {
       btn.setAttribute('aria-disabled', 'true');
@@ -1003,6 +1100,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && state.openCalMenuId) closeCalMenus();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncSessionProgressStates();
   });
 
   render();
