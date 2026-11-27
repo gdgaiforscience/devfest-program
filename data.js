@@ -13,7 +13,7 @@ const PROGRAM_ITEMS = [
   },
   {
     "id": "s01",
-    "slug": "nevasini-sasikumar",
+    "slug": "nate-butterworth",
     "kind": "session",
     "day": 1,
     "startUtc": "2026-11-27T01:10:00Z",
@@ -23,28 +23,28 @@ const PROGRAM_ITEMS = [
     "ist": "6:40 AM - 7:10 AM",
     "mins": 30,
     "format": "Talk",
-    "speaker": "Ms. Nevasini Sasikumar",
-    "designation": "Machine learning researcher",
-    "affiliation": "Speaking in a personal capacity",
-    "title": "Evaluating transfer learning for clinical NER across languages",
+    "speaker": "Dr Nathaniel Butterworth",
+    "designation": "Science Catalyst Program Manager",
+    "affiliation": "Google Researcher Groups",
+    "title": "Transformers 101",
     "tracks": [
       "AI → Science"
     ],
-    "abstract": "How should we evaluate an NLP model when labeled data is scarce and language changes the input? I'll discuss our ClinicalNLP 2023 paper, Transfer Learning for Low-Resource Clinical Named Entity Recognition, and its reported experiments on Spanish, French and conversational clinical text. The presentation explains the published transfer-learning workflow and the evidence behind the reported F1 comparisons.\n\nWe'll introduce entity-span labeling with clearly marked teaching examples, then examine what an entity match means, how translation affects annotation alignment, and which training and test conditions need to stay comparable. Attendees will leave with questions they can use to interpret low-resource NLP results and plan follow-up checks. This is a discussion of published research with teaching examples; it does not present a clinical deployment or a new replication.\n\nPaper: https://aclanthology.org/2023.clinicalnlp-1.53/",
-    "bio": "Nevasini Sasikumar holds an M.S. in Data Science from UC San Diego. Her research interests include NLP, computer vision and AI evaluation. She is first author of the ClinicalNLP 2023 paper Transfer Learning for Low-Resource Clinical Named Entity Recognition and served as a judge at TreeHacks 2026. Her proposed session discusses the published research and the evidence needed to interpret low-resource NLP results.",
+    "abstract": "Explore modern AI",
+    "bio": "Nate is trying his best.",
     "resourceLinks": [
       {
-        "url": "https://aclanthology.org/2023.clinicalnlp-1.53/",
-        "label": "ACL Anthology"
+        "url": "https://gdgaiforscience.github.io/trasformers101/",
+        "label": "Talk"
       }
     ],
     "speakerLinks": [
       {
-        "url": "https://www.linkedin.com/in/nevasini-sasikumar/",
+        "url": "https://www.linkedin.com/in/nathaniel-butterworth-72003877/",
         "label": "LinkedIn"
       },
       {
-        "url": "https://github.com/nevasini",
+        "url": "https://github.com/natbutter",
         "label": "GitHub"
       }
     ]
@@ -895,8 +895,8 @@ const PROGRAM_ITEMS = [
     ]
   },
   {
-    "id": "s27",
-    "slug": "srinivas-reddy-gudala",
+    "id": "s01",
+    "slug": "nevasini-sasikumar",
     "kind": "session",
     "day": 2,
     "startUtc": "2026-11-28T03:30:00Z",
@@ -906,23 +906,61 @@ const PROGRAM_ITEMS = [
     "ist": "9:00 AM - 9:30 AM",
     "mins": 30,
     "format": "Talk",
-    "speaker": "Mr. Srinivas Reddy Gudala",
-    "designation": "Staff Engineer, Developer Relations",
-    "affiliation": "Qualcomm India Pvt Ltd",
-    "title": "From Models to Actions: Building Agentic AI at the Edge",
+    "speaker": "Ms. Nevasini Sasikumar",
+    "designation": "Machine learning researcher",
+    "affiliation": "Speaking in a personal capacity",
+    "title": "Evaluating transfer learning for clinical NER across languages",
     "tracks": [
-      "DeepTech & Quantum"
+      "AI → Science"
     ],
-    "abstract": "Generative AI has made powerful models increasingly accessible, but the next frontier is moving beyond models that simply generate responses toward intelligent systems that can perceive their environment, reason about it, use tools, make decisions, and take actions in the physical world.\n\nThis session explores how Agentic AI and Edge AI come together to enable autonomous, context-aware systems that operate closer to where data is generated and decisions need to be made. We will examine the journey from running an AI model on-device to building a complete agentic system, covering local inference, multimodal perception, tool use, memory and context, agent orchestration, hardware acceleration, and interaction with sensors and physical systems.\n\nUsing robotics and Physical AI as a practical framing, the session will walk through an architecture where observations from cameras and sensors become context for local AI models, which reason over that information and translate decisions into real-world actions. We will also discuss engineering considerations such as latency, privacy, connectivity, model size, quantization, compute constraints, and efficient CPU/GPU/NPU utilization when taking agents from cloud-centric prototypes to resource-constrained edge platforms.\n\nFinally, we will explore how these patterns can extend to robotics, autonomous scientific instruments, intelligent laboratories, field systems, and other scientific and engineering environments, where bringing AI closer to the physical world can enable a new generation of responsive and autonomous systems.\n\nAttendees will leave with a practical understanding of the architectural building blocks needed to evolve from running models at the edge to building agents that can perceive, reason, and act at the edge.",
-    "bio": "",
-    "resourceLinks": [],
+    "abstract": "How should we evaluate an NLP model when labeled data is scarce and language changes the input? I'll discuss our ClinicalNLP 2023 paper, Transfer Learning for Low-Resource Clinical Named Entity Recognition, and its reported experiments on Spanish, French and conversational clinical text. The presentation explains the published transfer-learning workflow and the evidence behind the reported F1 comparisons.\n\nWe'll introduce entity-span labeling with clearly marked teaching examples, then examine what an entity match means, how translation affects annotation alignment, and which training and test conditions need to stay comparable. Attendees will leave with questions they can use to interpret low-resource NLP results and plan follow-up checks. This is a discussion of published research with teaching examples; it does not present a clinical deployment or a new replication.\n\nPaper: https://aclanthology.org/2023.clinicalnlp-1.53/",
+    "bio": "Nevasini Sasikumar holds an M.S. in Data Science from UC San Diego. Her research interests include NLP, computer vision and AI evaluation. She is first author of the ClinicalNLP 2023 paper Transfer Learning for Low-Resource Clinical Named Entity Recognition and served as a judge at TreeHacks 2026. Her proposed session discusses the published research and the evidence needed to interpret low-resource NLP results.",
+    "resourceLinks": [
+      {
+        "url": "https://aclanthology.org/2023.clinicalnlp-1.53/",
+        "label": "ACL Anthology"
+      }
+    ],
     "speakerLinks": [
       {
-        "url": "https://www.linkedin.com/in/srinivasreddy4u/",
+        "url": "https://www.linkedin.com/in/nevasini-sasikumar/",
         "label": "LinkedIn"
+      },
+      {
+        "url": "https://github.com/nevasini",
+        "label": "GitHub"
       }
     ]
   },
+  // {
+  //   "id": "s27",
+  //   "slug": "srinivas-reddy-gudala",
+  //   "kind": "session",
+  //   "day": 2,
+  //   "startUtc": "2026-11-28T03:30:00Z",
+  //   "endUtc": "2026-11-28T04:00:00Z",
+  //   "aedt": "2:30 PM - 3:00 PM",
+  //   "jst": "12:30 PM - 1:00 PM",
+  //   "ist": "9:00 AM - 9:30 AM",
+  //   "mins": 30,
+  //   "format": "Talk",
+  //   "speaker": "Mr. Srinivas Reddy Gudala",
+  //   "designation": "Staff Engineer, Developer Relations",
+  //   "affiliation": "Qualcomm India Pvt Ltd",
+  //   "title": "From Models to Actions: Building Agentic AI at the Edge",
+  //   "tracks": [
+  //     "DeepTech & Quantum"
+  //   ],
+  //   "abstract": "Generative AI has made powerful models increasingly accessible, but the next frontier is moving beyond models that simply generate responses toward intelligent systems that can perceive their environment, reason about it, use tools, make decisions, and take actions in the physical world.\n\nThis session explores how Agentic AI and Edge AI come together to enable autonomous, context-aware systems that operate closer to where data is generated and decisions need to be made. We will examine the journey from running an AI model on-device to building a complete agentic system, covering local inference, multimodal perception, tool use, memory and context, agent orchestration, hardware acceleration, and interaction with sensors and physical systems.\n\nUsing robotics and Physical AI as a practical framing, the session will walk through an architecture where observations from cameras and sensors become context for local AI models, which reason over that information and translate decisions into real-world actions. We will also discuss engineering considerations such as latency, privacy, connectivity, model size, quantization, compute constraints, and efficient CPU/GPU/NPU utilization when taking agents from cloud-centric prototypes to resource-constrained edge platforms.\n\nFinally, we will explore how these patterns can extend to robotics, autonomous scientific instruments, intelligent laboratories, field systems, and other scientific and engineering environments, where bringing AI closer to the physical world can enable a new generation of responsive and autonomous systems.\n\nAttendees will leave with a practical understanding of the architectural building blocks needed to evolve from running models at the edge to building agents that can perceive, reason, and act at the edge.",
+  //   "bio": "",
+  //   "resourceLinks": [],
+  //   "speakerLinks": [
+  //     {
+  //       "url": "https://www.linkedin.com/in/srinivasreddy4u/",
+  //       "label": "LinkedIn"
+  //     }
+  //   ]
+  // },
   {
     "id": "s29",
     "slug": "deborsi-basu",
