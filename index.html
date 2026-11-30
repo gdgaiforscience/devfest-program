@@ -70,7 +70,7 @@
           </button>
         </div>
 
-        <div class="event-actions" aria-label="Event registration, community links, and live stream">
+        <div class="event-actions" aria-label="Event registration, community links, and recorded session playlists">
           <a href="https://gdg.community.dev/events/details/google-gdg-ai-for-science-australia-presents-apac-ai-for-science-devfest/"
             target="_blank" rel="noopener noreferrer" class="reg-link">
             <span>GDG AI for Science Rego Page</span>
@@ -92,16 +92,60 @@
             <span>Join Discord</span>
             <span aria-hidden="true">↗</span>
           </a>
-  
-          <a id="livestreamBtn" href="https://youtube.com/playlist?list=PLRcTnS8KYPAc&si=-jHbxlkwxCuHzr0X" target="_blank" rel="noopener noreferrer" class="btn-livestream" aria-disabled="true"
-            onclick="if(this.getAttribute('href')==='https://youtube.com/playlist?list=PLRcTnS8KYPAc&si=-jHbxlkwxCuHzr0X'){event.preventDefault();}"
-            title="Live stream link coming soon">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            <span id="livestreamLabel">Recorded Sessions</span>
-            <span id="livestreamCountdown" class="countdown-badge" aria-live="off">Starts soon</span>
-          </a>
+
+          <div class="playlist-dropdown" id="playlistDropdown">
+            <button
+              type="button"
+              id="livestreamBtn"
+              class="btn-livestream"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="playlistMenu"
+              title="Watch Day 1 and Day 2 YouTube playlists"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span id="livestreamLabel">Recorded Sessions</span>
+              <svg class="playlist-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="playlistMenu" class="playlist-menu" role="menu" aria-label="YouTube recording playlists">
+              <a
+                href="https://www.youtube.com/playlist?list=PLRcTnS8KYPAc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="playlist-menu-item"
+                role="menuitem"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="playlist-menu-icon" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span class="playlist-menu-text">
+                  <span class="playlist-menu-title">Day 1 Playlist</span>
+                  <span class="playlist-menu-sub">Fri 27 Nov · 18 videos</span>
+                </span>
+                <span class="playlist-menu-ext" aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://www.youtube.com/playlist?list=PLEmNN_8hTqtE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="playlist-menu-item"
+                role="menuitem"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="playlist-menu-icon" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span class="playlist-menu-text">
+                  <span class="playlist-menu-title">Day 2 Playlist</span>
+                  <span class="playlist-menu-sub">Sat 28 Nov · 21 videos</span>
+                </span>
+                <span class="playlist-menu-ext" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

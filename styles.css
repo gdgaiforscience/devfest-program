@@ -375,10 +375,16 @@ h1 {
   outline-offset: 2px;
 }
 
+.playlist-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
 .btn-livestream {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--google-red-text);
@@ -392,7 +398,8 @@ h1 {
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-.btn-livestream:not([href="TBD"]):hover {
+.btn-livestream:hover,
+.playlist-dropdown.open .btn-livestream {
   background: var(--google-red);
   border-color: var(--google-red);
   color: var(--bg-surface);
@@ -404,52 +411,90 @@ h1 {
   outline-offset: 2px;
 }
 
-.btn-livestream[href="TBD"] {
-  color: var(--text-muted);
-  background: var(--bg-subtle);
-  border-color: var(--border-subtle);
-  cursor: default;
+.playlist-caret {
+  transition: transform 0.15s ease;
 }
 
-.btn-livestream[href="TBD"]:hover {
-  color: var(--text-muted);
-  background: var(--bg-subtle);
-  border-color: var(--border-subtle);
-  box-shadow: none;
+.playlist-dropdown.open .playlist-caret {
+  transform: rotate(180deg);
 }
 
-.btn-livestream[href="TBD"]:focus-visible {
-  outline: 2px solid var(--text-secondary);
-  outline-offset: 2px;
-}
-
-.countdown-badge {
-  font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  color: var(--google-red-text);
-  background: var(--bg-surface);
-  border: 1px solid var(--brand-red);
-  padding: 0.5px 6px;
-  border-radius: 4px;
-  line-height: 1.4;
-}
-
-.btn-livestream[href="TBD"] .countdown-badge {
-  color: var(--text-secondary);
-  background: var(--bg-surface);
-  border-color: var(--border-subtle);
-}
-
-.btn-livestream:not([href="TBD"]):hover .countdown-badge {
-  color: var(--google-red-text);
-  background: var(--bg-surface);
-  border-color: var(--bg-surface);
-}
-
-.countdown-badge.is-hidden {
+.playlist-menu {
   display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 235px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(32, 33, 36, 0.14), 0 1px 3px rgba(32, 33, 36, 0.08);
+  padding: 5px;
+  z-index: 40;
+}
+
+.playlist-dropdown.open .playlist-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.playlist-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.playlist-menu-icon {
+  color: var(--google-red);
+  flex-shrink: 0;
+}
+
+.playlist-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.playlist-menu-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.playlist-menu-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.playlist-menu-ext {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.playlist-menu-item:hover,
+.playlist-menu-item:focus-visible {
+  background: var(--google-red-tint);
+  color: var(--google-red-text);
+  outline: none;
+}
+
+.playlist-menu-item:hover .playlist-menu-title,
+.playlist-menu-item:focus-visible .playlist-menu-title,
+.playlist-menu-item:hover .playlist-menu-sub,
+.playlist-menu-item:focus-visible .playlist-menu-sub,
+.playlist-menu-item:hover .playlist-menu-ext,
+.playlist-menu-item:focus-visible .playlist-menu-ext {
+  color: var(--google-red-text);
 }
 
 /* Status & Utility Bar */
@@ -513,10 +558,45 @@ h1 {
   color: var(--text-primary);
 }
 
-.day-banner span {
+.day-banner .day-banner-meta > span {
   font-size: 13px;
   color: var(--text-secondary);
   font-weight: 500;
+}
+
+.day-banner-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-playlist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--google-red-text);
+  background: var(--google-red-tint);
+  border: 1px solid var(--brand-red);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.day-playlist-link:hover {
+  background: var(--google-red);
+  border-color: var(--google-red);
+  color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.day-playlist-link:focus-visible {
+  outline: 2px solid var(--google-red);
+  outline-offset: 2px;
 }
 
 /* Break / Marker Row */
@@ -535,16 +615,6 @@ h1 {
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.marker-row.is-completed {
-  background: var(--bg-subtle);
-  border-color: var(--border-subtle);
-  color: var(--text-muted);
-}
-
-.marker-row.is-completed .marker-time {
-  color: var(--text-muted);
-}
-
 .marker-row.is-active-session {
   background: #F6FBF7;
   border-style: solid;
@@ -552,8 +622,15 @@ h1 {
   color: var(--text-primary);
 }
 
-.marker-status-slot {
+.marker-actions {
   margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.marker-status-slot {
   display: inline-flex;
   align-items: center;
 }
@@ -589,47 +666,6 @@ h1 {
 
 .session-card.bookmarked {
   border-left: 4px solid var(--google-yellow);
-}
-
-.session-card.is-completed {
-  background: var(--bg-subtle);
-  border-color: var(--border-subtle);
-  box-shadow: none;
-}
-
-.session-card.is-completed:hover {
-  background: #F8F9FA;
-  border-color: var(--border-light);
-  box-shadow: var(--shadow-sm);
-}
-
-.session-card.is-completed .time-primary,
-.session-card.is-completed .time-date-sub,
-.session-card.is-completed .session-title,
-.session-card.is-completed .speaker-name,
-.session-card.is-completed .speaker-aff,
-.session-card.is-completed .abstract-wrap,
-.session-card.is-completed .bio-box {
-  color: var(--text-muted);
-}
-
-.session-card.is-completed .session-title:hover {
-  color: var(--google-blue);
-}
-
-.session-card.is-completed .format-badge {
-  background: #E8EAED;
-  color: var(--text-muted);
-}
-
-.session-card.is-completed .action-pill-btn {
-  color: var(--text-muted);
-  border-color: var(--border-subtle);
-}
-
-.session-card.is-completed .action-pill-btn:hover {
-  color: var(--google-blue-text);
-  border-color: var(--google-blue);
 }
 
 .session-card.is-active-session {
@@ -676,12 +712,6 @@ h1 {
   background: var(--google-red-tint);
   color: var(--google-red-text);
   border: 1px solid var(--brand-red);
-}
-
-.session-status-badge.status-completed {
-  background: #E8EAED;
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
 }
 
 .live-dot {
@@ -737,6 +767,42 @@ h1 {
 .join-session-btn:focus-visible {
   outline: 2px solid var(--google-green);
   outline-offset: 2px;
+}
+
+.watch-recording-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4.5px 10px;
+  margin-right: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--google-red-text);
+  background: var(--google-red-tint);
+  border: 1px solid var(--brand-red);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.watch-recording-btn:hover {
+  background: var(--google-red);
+  border-color: var(--google-red);
+  color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.watch-recording-btn:focus-visible {
+  outline: 2px solid var(--google-red);
+  outline-offset: 2px;
+}
+
+.watch-recording-btn--compact {
+  padding: 3px 9px;
+  margin-right: 0;
+  font-size: 11.5px;
 }
 
 .session-card.cal-menu-open {
@@ -1261,13 +1327,19 @@ mark {
     margin-left: 0;
   }
 
+  .playlist-menu {
+    right: auto;
+    left: 0;
+    max-width: calc(100vw - 40px);
+  }
+
   .marker-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
   }
 
-  .marker-status-slot {
+  .marker-actions {
     margin-left: 0;
     margin-top: 4px;
   }
@@ -1279,5 +1351,10 @@ mark {
   .card-top-row {
     flex-wrap: wrap;
     gap: 8px 12px;
+  }
+
+  .card-top-actions {
+    flex-wrap: wrap;
+    gap: 4px;
   }
 }

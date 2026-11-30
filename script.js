@@ -179,7 +179,7 @@ function buildSessionCopyText(item) {
     date,
     time,
     item.title,
-    `Google Meet joining link: ${MEET_LINK}`
+    item.recordingUrl ? `Recording: ${item.recordingUrl}` : `Google Meet joining link: ${MEET_LINK}`
   ].join('\n');
 }
 
@@ -363,18 +363,12 @@ function buildSessionStatusBadgeHtml(progressState) {
   if (progressState === 'active') {
     return `<span class="session-status-badge status-live"><span class="live-dot" aria-hidden="true"></span>Live now</span>`;
   }
-  if (progressState === 'completed') {
-    return `<span class="session-status-badge status-completed">Completed</span>`;
-  }
   return '';
 }
 
 function buildMarkerStatusBadgeHtml(progressState) {
   if (progressState === 'active') {
     return `<span class="session-status-badge status-live marker-status-badge"><span class="live-dot" aria-hidden="true"></span>Now</span>`;
-  }
-  if (progressState === 'completed') {
-    return `<span class="session-status-badge status-completed marker-status-badge">Completed</span>`;
   }
   return '';
 }
@@ -398,6 +392,27 @@ function buildJoinButtonHtml(item, progressState) {
   </a>`;
 }
 
+function buildRecordingButtonHtml(item, compact = false) {
+  if (!item || !item.recordingUrl) return '';
+  const label = item.recordingLabel || 'Watch recording';
+  const titleText = item.recordingTitle || `Watch recording of ${item.title} on YouTube`;
+  return `<a
+    href="${escapeHtml(item.recordingUrl)}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="watch-recording-btn${compact ? ' watch-recording-btn--compact' : ''}"
+    onclick="event.stopPropagation()"
+    title="${escapeHtml(titleText)}"
+    aria-label="${escapeHtml(`${label}: ${item.title}`)}"
+  >
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+    </svg>
+    <span>${escapeHtml(label)}</span>
+    <span aria-hidden="true">↗</span>
+  </a>`;
+}
+
 function syncSessionProgressStates() {
   const nowMs = Date.now();
 
@@ -410,7 +425,6 @@ function syncSessionProgressStates() {
     if (card.dataset.progressState === nextState) return;
 
     card.dataset.progressState = nextState;
-    card.classList.toggle('is-completed', nextState === 'completed');
     card.classList.toggle('is-active-session', nextState === 'active');
 
     const statusSlot = card.querySelector('.session-status-slot');
@@ -431,7 +445,6 @@ function syncSessionProgressStates() {
     if (row.dataset.progressState === nextState) return;
 
     row.dataset.progressState = nextState;
-    row.classList.toggle('is-completed', nextState === 'completed');
     row.classList.toggle('is-active-session', nextState === 'active');
 
     const statusSlot = row.querySelector('.marker-status-slot');
@@ -512,11 +525,18 @@ function render() {
         ? 'Day 1 — Friday, 27 November 2026'
         : 'Day 2 — Saturday, 28 November 2026';
       const daySub = `${PROGRAM_ITEMS.filter(i => i.kind === 'session' && i.day === item.day).length} Confirmed Sessions`;
+      const dayPlaylist = typeof YOUTUBE_PLAYLISTS !== 'undefined' ? YOUTUBE_PLAYLISTS[item.day] : null;
+      const dayPlaylistHtml = dayPlaylist
+        ? `<a href="${escapeHtml(dayPlaylist.url)}" target="_blank" rel="noopener noreferrer" class="day-playlist-link" title="Watch ${escapeHtml(dayPlaylist.label)} on YouTube (${escapeHtml(dayPlaylist.sublabel)})"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>${escapeHtml(dayPlaylist.label)}</span><span aria-hidden="true">↗</span></a>`
+        : '';
       html += `
         <section class="day-section">
           <div class="day-banner">
             <h2>${dayTitle}</h2>
-            <span>${daySub}</span>
+            <div class="day-banner-meta">
+              <span>${daySub}</span>
+              ${dayPlaylistHtml}
+            </div>
           </div>
       `;
     }
@@ -527,10 +547,13 @@ function render() {
     if (item.kind !== 'session') {
       const icon = item.kind === 'break' ? '☕' : (item.kind === 'open' ? '🎬' : '🏁');
       html += `
-        <div class="marker-row ${progressState === 'completed' ? 'is-completed' : ''} ${progressState === 'active' ? 'is-active-session' : ''}" data-start-utc="${escapeHtml(item.startUtc)}" data-end-utc="${escapeHtml(item.endUtc)}" data-progress-state="${progressState}">
+        <div class="marker-row ${progressState === 'active' ? 'is-active-session' : ''}" data-start-utc="${escapeHtml(item.startUtc)}" data-end-utc="${escapeHtml(item.endUtc)}" data-progress-state="${progressState}">
           <span class="marker-time">${escapeHtml(tInfo.range || item.aedt)}</span>
           <span>${icon} ${escapeHtml(item.title)}</span>
-          <span class="marker-status-slot">${buildMarkerStatusBadgeHtml(progressState)}</span>
+          <div class="marker-actions">
+            ${buildRecordingButtonHtml(item, true)}
+            <span class="marker-status-slot">${buildMarkerStatusBadgeHtml(progressState)}</span>
+          </div>
         </div>
       `;
       return;
@@ -673,7 +696,7 @@ function render() {
     `;
 
     html += `
-      <article class="session-card ${isExpanded ? 'expanded' : ''} ${isTargeted ? 'targeted' : ''} ${isSaved ? 'bookmarked' : ''} ${progressState === 'completed' ? 'is-completed' : ''} ${progressState === 'active' ? 'is-active-session' : ''}" id="${escapeHtml(item.slug)}" data-session-id="${item.id}" data-progress-state="${progressState}">
+      <article class="session-card ${isExpanded ? 'expanded' : ''} ${isTargeted ? 'targeted' : ''} ${isSaved ? 'bookmarked' : ''} ${progressState === 'active' ? 'is-active-session' : ''}" id="${escapeHtml(item.slug)}" data-session-id="${item.id}" data-progress-state="${progressState}">
         <div class="card-grid">
           <div class="time-col">
             <div>
@@ -688,6 +711,7 @@ function render() {
             <div class="card-top-row">
               <h3 class="session-title" ${hasExpandableDetails ? `onclick="toggleCard('${item.id}')"` : ''}>${titleHtml}</h3>
               <div class="card-top-actions">
+                ${buildRecordingButtonHtml(item)}
                 <span class="join-session-slot">${buildJoinButtonHtml(item, progressState)}</span>
                 <a
                   href="#${escapeHtml(item.slug)}"
@@ -863,6 +887,7 @@ window.toggleCalMenu = function (id, ev) {
   if (ev) ev.stopPropagation();
   const wasOpen = state.openCalMenuId === id;
   closeCalMenus();
+  if (typeof closePlaylistMenu === 'function') closePlaylistMenu();
   if (wasOpen) return;
 
   const dd = document.querySelector(`.cal-dropdown[data-cal-menu="${id}"]`);
@@ -946,84 +971,39 @@ window.resetAllFilters = function () {
   render();
 };
 
-function formatCountdownDuration(diffMs) {
-  const totalSec = Math.max(0, Math.floor(diffMs / 1000));
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const mins = Math.floor((totalSec % 3600) / 60);
-  const secs = totalSec % 60;
-  const pad = n => String(n).padStart(2, '0');
-  if (days > 0) return `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
-  if (hours > 0) return `${hours}h ${pad(mins)}m ${pad(secs)}s`;
-  return `${mins}m ${pad(secs)}s`;
+function closePlaylistMenu() {
+  const dropdown = document.getElementById('playlistDropdown');
+  const btn = document.getElementById('livestreamBtn');
+  if (!dropdown || !dropdown.classList.contains('open')) return false;
+  dropdown.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  return true;
 }
 
-let refreshLivestreamCountdown = null;
-
-function initLivestreamCountdown() {
+function initPlaylistMenu() {
+  const dropdown = document.getElementById('playlistDropdown');
   const btn = document.getElementById('livestreamBtn');
-  const label = document.getElementById('livestreamLabel');
-  const badge = document.getElementById('livestreamCountdown');
-  if (!btn || !label || !badge) return;
+  const menu = document.getElementById('playlistMenu');
+  if (!dropdown || !btn || !menu) return;
 
-  const timedItems = PROGRAM_ITEMS.filter(i => i.startUtc && i.endUtc);
-  const startTimes = timedItems.map(i => Date.parse(i.startUtc)).filter(Number.isFinite);
-  const endTimes = timedItems.map(i => Date.parse(i.endUtc)).filter(Number.isFinite);
-  const startMs = startTimes.length ? Math.min(...startTimes) : Date.parse('2026-11-27T01:00:00Z');
-  const endMs = endTimes.length ? Math.max(...endTimes) : Date.parse('2026-11-28T13:20:00Z');
-  const startIso = new Date(startMs).toISOString();
-
-  let timerId = null;
-
-  function update() {
-    syncSessionProgressStates();
-    const isTbd = btn.getAttribute('href') === 'TBD';
-    if (isTbd) {
-      btn.setAttribute('aria-disabled', 'true');
+  btn.addEventListener('click', ev => {
+    ev.stopPropagation();
+    const isOpen = dropdown.classList.contains('open');
+    closeCalMenus();
+    if (isOpen) {
+      closePlaylistMenu();
     } else {
-      btn.removeAttribute('aria-disabled');
+      dropdown.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
     }
+  });
 
-    const now = Date.now();
-    const startInfo = formatSessionDateTimeForCopy(startIso, startIso);
-
-    if (now < startMs) {
-      label.textContent = isTbd ? 'Live Stream' : 'Join the Live Stream';
-      badge.textContent = `Starts in ${formatCountdownDuration(startMs - now)}`;
-      badge.classList.remove('is-hidden');
-      btn.title = isTbd
-        ? `Starts ${startInfo.date} at ${startInfo.time} — live stream link coming soon`
-        : `Join the live stream — starts ${startInfo.date} at ${startInfo.time}`;
-    } else if (now <= endMs) {
-      label.textContent = isTbd ? 'Live Stream' : 'Join the Live Stream';
-      badge.textContent = isTbd ? 'In progress · Link TBD' : 'LIVE';
-      badge.classList.remove('is-hidden');
-      btn.title = isTbd
-        ? 'DevFest is in progress — live stream link coming soon'
-        : 'Join the Live Stream now';
-    } else {
-      label.textContent = isTbd ? 'Live Stream' : 'Join the Live Stream';
-      if (isTbd) {
-        badge.textContent = 'Event ended';
-        badge.classList.remove('is-hidden');
-      } else {
-        badge.classList.add('is-hidden');
-      }
-      btn.title = isTbd
-        ? 'APAC AI for Science DevFest 2026 has concluded'
-        : 'Open the live stream page';
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
+  menu.addEventListener('click', ev => {
+    ev.stopPropagation();
+    if (ev.target.closest('.playlist-menu-item')) {
+      closePlaylistMenu();
     }
-  }
-
-  refreshLivestreamCountdown = update;
-  update();
-  if (Date.now() <= endMs) {
-    timerId = setInterval(update, 1000);
-  }
+  });
 }
 
 // Wire up interactive controls
@@ -1039,7 +1019,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   populateFormatOptions();
   saveBookmarks();
-  initLivestreamCountdown();
+  initPlaylistMenu();
 
   const searchInput = document.getElementById('searchInput');
   const clearBtn = document.getElementById('clearSearchBtn');
@@ -1066,7 +1046,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tzSelect').addEventListener('change', e => {
     state.tz = e.target.value;
     render();
-    if (refreshLivestreamCountdown) refreshLivestreamCountdown();
   });
 
   document.querySelectorAll('.day-tab').forEach(btn => {
@@ -1097,9 +1076,16 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', () => applyDeepLinkFromUrl(true));
   document.addEventListener('click', () => {
     if (state.openCalMenuId) closeCalMenus();
+    closePlaylistMenu();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && state.openCalMenuId) closeCalMenus();
+    if (e.key === 'Escape') {
+      if (state.openCalMenuId) closeCalMenus();
+      if (closePlaylistMenu()) {
+        const btn = document.getElementById('livestreamBtn');
+        if (btn) btn.focus();
+      }
+    }
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncSessionProgressStates();

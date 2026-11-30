@@ -1,4 +1,17 @@
 // APAC AI for Science DevFest 2026 — Program Schedule & Session Data
+const YOUTUBE_PLAYLISTS = {
+  1: {
+    label: 'Day 1 Playlist',
+    sublabel: 'Fri 27 Nov · 18 videos',
+    url: 'https://www.youtube.com/playlist?list=PLRcTnS8KYPAc'
+  },
+  2: {
+    label: 'Day 2 Playlist',
+    sublabel: 'Sat 28 Nov · 21 videos',
+    url: 'https://www.youtube.com/playlist?list=PLEmNN_8hTqtE'
+  }
+};
+
 const PROGRAM_ITEMS = [
   {
     "kind": "open",
@@ -9,7 +22,9 @@ const PROGRAM_ITEMS = [
     "jst": "10:00 AM - 10:10 AM",
     "ist": "6:30 AM - 6:40 AM",
     "mins": 10,
-    "title": "Opening Note · Welcome & DevFest Day 1 Kickoff (Organising Team)"
+    "title": "Opening Note · Welcome & DevFest Day 1 Kickoff (Organising Team)",
+    "recordingUrl": "https://youtu.be/Jd1W7S0unR8",
+    "recordingTitle": "Opening Note: Welcome & DevFest Day 1 Kickoff | Dr Nathaniel Butterworth"
   },
   {
     "id": "s01",
@@ -47,7 +62,8 @@ const PROGRAM_ITEMS = [
         "url": "https://github.com/natbutter",
         "label": "GitHub"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/_ZFKJAY9f5k"
   },
   {
     "id": "s03",
@@ -101,7 +117,8 @@ const PROGRAM_ITEMS = [
         "url": "https://scholar.google.com/citations?user=28o0CkgAAAAJ",
         "label": "Google Scholar"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/fHRrAPM2pDM"
   },
   {
     "id": "s04",
@@ -143,7 +160,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.datadelight.org",
         "label": "Website"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/P6gXC7wtfdc"
   },
   {
     "id": "s05",
@@ -185,7 +203,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/petescarth/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/FSQTxO3a_xU"
   },
   {
     "id": "s06",
@@ -222,7 +241,8 @@ const PROGRAM_ITEMS = [
         "url": "https://research-support.uq.edu.au/profile/15040/sebastian-lopez-marcano",
         "label": "Website"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/TL-yIwckkV8"
   },
   {
     "id": "s07",
@@ -263,7 +283,10 @@ const PROGRAM_ITEMS = [
         "url": "https://github.com/shnhrtkyk",
         "label": "GitHub"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/wHC-5t3aarI",
+    "recordingLabel": "Watch fill-in talk (Thomas Crow)",
+    "recordingTitle": "Fill-in lightning talk by Thomas Crow: Prioritising SNPs for Genomic Prediction Using Plant DNA Foundation Models"
   },
   {
     "id": "s24",
@@ -301,7 +324,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/marubobiz/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/qDm8Spi6mtw"
   },
   {
     "kind": "break",
@@ -341,7 +365,8 @@ const PROGRAM_ITEMS = [
         "url": "https://sfnportfolio.netlify.app/",
         "label": "Website"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/e98FyHPnlpQ"
   },
   {
     "id": "s45",
@@ -371,7 +396,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/pimmy-gandotra-26ba81aa/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/rqFI41yo5I8"
   },
   {
     "id": "s10",
@@ -466,7 +492,8 @@ const PROGRAM_ITEMS = [
         "url": "https://orcid.org/0000-0003-0643-7185",
         "label": "ORCID"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/iZiQpJpT48I"
   },
   {
     "id": "s12",
@@ -495,7 +522,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/kvinay07/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/92IWwjh5Eik"
   },
   {
     "id": "s14",
@@ -526,7 +554,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/anitya-gupta/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/d45wM1_Vm84"
   },
   {
     "kind": "break",
@@ -579,7 +608,8 @@ const PROGRAM_ITEMS = [
         "url": "https://x.com/youyegn",
         "label": "X / Twitter"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/swncTCMw4ok"
   },
   {
     "id": "s15",
@@ -622,7 +652,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/m/in/a-seshaditya-7180822a5/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/Lwpm5sBeiSE"
   },
   {
     "id": "s17",
@@ -655,7 +686,8 @@ const PROGRAM_ITEMS = [
         "url": "https://orcid.org/0000-0002-2854-0127",
         "label": "ORCID"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/lB_i47zlHdg"
   },
   {
     "id": "s21",
@@ -688,7 +720,8 @@ const PROGRAM_ITEMS = [
         "url": "https://linkedin.com/in/badal-nyalang/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/KKPwCLsuk70"
   },
   {
     "id": "s18",
@@ -725,7 +758,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.digitalzentrum-spreeland.de/Ueber-uns/Ansprechpartner/BTU-Cottbus-Senftenberg/Dr-Svetlana-Meissner.html",
         "label": "Website"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/qud7LZFintA"
   },
   {
     "kind": "close",
@@ -789,7 +823,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/praveena-thevisuthan-phd-09213677/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/AQ2CNYFTCOg"
   },
   {
     "id": "s23",
@@ -830,7 +865,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.unsw.edu.au/staff/yuvaraj-ghodke",
         "label": "Website"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/xixqBeuQhpg"
   },
   {
     "id": "s28",
@@ -863,7 +899,8 @@ const PROGRAM_ITEMS = [
         "url": "https://github.com/htcrefactor",
         "label": "GitHub"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/gJvghCmP3pA"
   },
   {
     "id": "s26",
@@ -892,7 +929,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/dr-utso-guha-roy-02b25611a",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/NvKVNXl_c1U"
   },
   {
     "id": "s01",
@@ -930,7 +968,8 @@ const PROGRAM_ITEMS = [
         "url": "https://github.com/nevasini",
         "label": "GitHub"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/bQtnoxsPIqc"
   },
   // {
   //   "id": "s27",
@@ -988,7 +1027,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/deborsi-basu-8364a6103/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/BXQVhIA22qc"
   },
   {
     "id": "s30",
@@ -1025,7 +1065,8 @@ const PROGRAM_ITEMS = [
         "url": "https://github.com/thtcsec",
         "label": "GitHub"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/nuZ-Bi1wUNg"
   },
   {
     "kind": "break",
@@ -1096,7 +1137,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/vusharamani",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/K9XX0A0P8MY"
   },
   {
     "id": "s31",
@@ -1133,7 +1175,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/tass-paritt-909257233/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/johUOlsNQqo"
   },
   {
     "id": "s33",
@@ -1163,7 +1206,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/vinayak-rk-a3388abb",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/TUAaQREnZJg"
   },
   {
     "id": "s34",
@@ -1205,7 +1249,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/shasank-dixit-250851212",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/6dS46OwzFk8"
   },
   {
     "id": "s42",
@@ -1234,7 +1279,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/ankitmathur111",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/nkISDW0gfus"
   },
   {
     "id": "s37",
@@ -1292,7 +1338,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/el-hour-sara-2794941a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/UYqD0YrWOs4"
   },
   {
     "kind": "break",
@@ -1349,7 +1396,8 @@ const PROGRAM_ITEMS = [
         "url": "https://github.com/SammyGbabs",
         "label": "GitHub"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/Z8YWxhtkXTA"
   },
   {
     "id": "s44",
@@ -1371,7 +1419,8 @@ const PROGRAM_ITEMS = [
     "abstract": "",
     "bio": "",
     "resourceLinks": [],
-    "speakerLinks": []
+    "speakerLinks": [],
+    "recordingUrl": "https://youtu.be/owTVaMZpvL8"
   },
   {
     "id": "s40",
@@ -1395,7 +1444,10 @@ const PROGRAM_ITEMS = [
     "abstract": "The idea is to propose AI Agents for managing the network taking into consideration governance & Sustainability. The talk proposes a multi-layered conceptual architecture in which governance and sustainability are native architectural properties rather than post-hoc additions. The architecture distinguishes three cooperating layers: a Strategic Orchestration Layer that translates business intents and sustainability targets into regulation-aligned policies; an Operational Coordination Layer that distributes tasks among agents, mediates between local autonomy and global policy, and contains faults; and a Distributed Execution Layer in which specialized agents act on network infrastructure under tool-call level enforcement with complete audit logging. Defined governance interfaces between adjacent layers carry policies downward and audit evidence upward, while sustainability telemetry feeds energy and carbon indicators back to the strategic level.",
     "bio": "PhD in telecom, senior researcher at InnovCOM Lab of Sup'COM Tunisia, techwomen fellow 2019 hosted at Qualcomm California, Eugen Ionescu postdoc fellow2021 hosted at polytechnica university of Bucharest, international speaker & trainer and member in many associations about women in tech. My research focus is on AI, cybersecurity and internet governance. I am also an ICANN & IETF Fellow.",
     "resourceLinks": [],
-    "speakerLinks": []
+    "speakerLinks": [],
+    "recordingUrl": "https://youtu.be/ctCLOvge-DA",
+    "recordingLabel": "Watch summary",
+    "recordingTitle": "Concluding summary recorded after a live connection drop"
   },
   {
     "id": "s20",
@@ -1424,7 +1476,8 @@ const PROGRAM_ITEMS = [
         "url": "https://yogitachitriv.github.io/",
         "label": "Website"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/Iw41gF4mDwM"
   },
   {
     "id": "s19",
@@ -1454,7 +1507,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/krishna-kandi-2370269/",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/b25P95QIdFM"
   },
   {
     "id": "s41",
@@ -1483,7 +1537,8 @@ const PROGRAM_ITEMS = [
         "url": "https://www.linkedin.com/in/roufaida-b-407b50243",
         "label": "LinkedIn"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/_VIMc-Q8Wqw"
   },
   {
     "id": "s43",
@@ -1533,7 +1588,8 @@ const PROGRAM_ITEMS = [
         "url": "https://medium.com/@aatmajsalunke",
         "label": "Article"
       }
-    ]
+    ],
+    "recordingUrl": "https://youtu.be/moJfszeIv8o"
   },
   {
     "kind": "close",
@@ -1544,6 +1600,8 @@ const PROGRAM_ITEMS = [
     "jst": "10:10 PM - 10:20 PM",
     "ist": "6:40 PM - 6:50 PM",
     "mins": 10,
-    "title": "Closing Note · Organising Team · Thank you for joining DevFest 2026!"
+    "title": "Closing Note · Organising Team · Thank you for joining DevFest 2026!",
+    "recordingUrl": "https://youtu.be/6-XGzCDp2NM",
+    "recordingTitle": "Closing Note: Organising Team & DevFest 2026 Wrap-Up"
   }
 ];
